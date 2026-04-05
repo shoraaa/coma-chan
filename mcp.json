@@ -1,0 +1,29 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "/mnt/Data"
+      ]
+    },
+    "memory": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-memory"
+      ],
+      "env": {
+        "MEMORY_FILE_PATH": "./data/memory/mcp-memory.json"
+      }
+    },
+    "ddg-search": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@oevortex/ddg_search@latest"
+      ]
+    }
+  }
+}

@@ -1,0 +1,53 @@
+[build-system]
+requires = ["hatchling>=1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "companion-v0"
+version = "0.1.0"
+description = "Local-first companion agent scaffold backed by LM Studio."
+readme = "README.md"
+requires-python = ">=3.12,<3.15"
+dependencies = [
+  "aiosqlite>=0.21.0",
+  "beautifulsoup4>=4.13.0",
+  "fastapi>=0.116.0",
+  "httpx>=0.28.0",
+  "openai>=2.0.0",
+  "orjson>=3.11.0",
+  "pydantic>=2.11.0",
+  "pydantic-settings>=2.11.0",
+  "python-dotenv>=1.1.0",
+  "readability-lxml>=0.8.4.1",
+  "rich>=14.0.0",
+  "sqlalchemy>=2.0.40",
+  "tenacity>=9.1.0",
+  "textual>=0.86.0",
+  "uvicorn>=0.35.0",
+  "watchfiles>=1.1.0",
+]
+
+[dependency-groups]
+dev = [
+  "pytest>=8.4.0",
+  "pytest-asyncio>=1.1.0",
+  "ruff>=0.11.0",
+]
+
+[project.scripts]
+companion-api = "companion.main:cli"
+companion-chat = "companion.cli.chat:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/companion"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.uv]
+package = true

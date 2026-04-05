@@ -1,0 +1,51 @@
+{
+  "lm_studio_chat_model": "gemma-4-31b-it",
+  "lm_studio_embed_model": "text-embedding-nomic-embed-text-v1.5",
+  "lm_studio_base_url": "http://localhost:1234/v1",
+  "lm_studio_api_key": "sk-lm-lFvGpboQ:6ACjQEusEbS3PkV8YZMH", // it my own local key
+  "lm_studio_use_native_api": true,
+  "lm_studio_default_integrations": [
+    {
+      "type": "plugin",
+      "id": "mcp/ddg-search",
+      "allowed_tools": [
+        "web-search"
+      ]
+    },
+    {
+      "type": "plugin",
+      "id": "mcp/filesystem",
+      "allowed_tools": [
+        "list_directory",
+        "list_allowed_directories",
+        "search_files",
+        "get_file_info"
+      ]
+    },
+    {
+      "type": "plugin",
+      "id": "mcp/memory",
+      "allowed_tools": [
+        "create_entities",
+        "create_relations",
+        "add_observations",
+        "delete_entities",
+        "delete_observations",
+        "delete_relations",
+        "read_graph",
+        "search_nodes",
+        "open_nodes"
+      ]
+    }
+  ],
+  "allowed_roots": [
+    "/mnt/Data"
+  ],
+  "log_level": "INFO",
+  "debug": false,
+  "language": "en",
+  "lm_studio_context_length": 16384,
+  "max_active_threads": 4,
+  "curiosity_interval_seconds": 60,
+  "observe_interval_seconds": 20
+}
